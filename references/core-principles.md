@@ -1,42 +1,42 @@
-# Nguyên lý cốt lõi — Tại sao cần prompt chi tiết?
+# Core Principles — Why Detailed Prompts Matter
 
-## Vấn đề với prompt mơ hồ
+## The problem with vague prompts
 
-Khi bạn nói "làm hero section đẹp, tối màu, mượt" — AI coding tool phải tự quyết định:
-- "Đẹp" = palette màu nào?
-- "Tối" = `#0a0a0a`? `hsl(220, 30%, 8%)`? `#1a1a2e`?
-- "Mượt" = animation 0.3s? 0.8s? có easing gì?
-- Font nào? Bao nhiêu breakpoint? Glass effect hay solid?
+When you write "make a hero section that looks great, dark, smooth" — the AI coding tool must independently decide:
+- "Dark" = which palette? `#0a0a0a`? `hsl(220, 30%, 8%)`? `#1a1a2e`?
+- "Great" = which font family, which weight?
+- "Smooth" = animation at 0.3s? 0.8s? what easing function?
+- Which layout? How many breakpoints? Glass effect or solid?
 
-Mỗi chỗ AI "tự đoán" là 1 lần kết quả có thể lệch ý bạn. Với 10 câu hỏi trong 1 prompt, xác suất AI làm đúng 100% là rất thấp.
+Every place the AI guesses is a risk of drifting away from your intent. With 10 open questions in a single prompt, the probability of a 100% correct result is very low.
 
-## 7 nguyên lý (áp dụng cho mọi prompt UI)
+## 7 Core Principles (apply to every UI prompt)
 
-### 1. Giá trị cụ thể, không tính từ mơ hồ
+### 1. Concrete values, not vague adjectives
 
-| ❌ Mơ hồ | ✅ Cụ thể |
-|----------|-----------|
-| "màu tối" | `background: hsl(220, 30%, 8%)` |
-| "animation mượt" | `0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)` |
-| "font đẹp" | `'Inter', weight 400/600/700, from Google Fonts` |
-| "có hiệu ứng glass" | Copy nguyên block CSS (xem resources/css-snippets.md) |
+| ❌ Vague | ✅ Concrete |
+|----------|-------------|
+| "dark color" | `background: hsl(220, 30%, 8%)` |
+| "smooth animation" | `0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)` |
+| "nice font" | `'Inter', weight 400/600/700, from Google Fonts` |
+| "glass effect" | Paste the full CSS block (see resources/css-snippets.md) |
 | "responsive" | `mobile < 640px, tablet 640–1024px, desktop ≥ 1024px` |
 
-### 2. Tech stack khai báo cứng ngay đầu
+### 2. Hard-declare tech stack at the very top
 
-Nếu không khai báo, AI sẽ tự chọn — đôi khi chọn Next.js khi bạn muốn Vite, chọn Tailwind v3 khi bạn đang dùng v4, hoặc chọn thư viện animation bạn chưa cài.
+If you don't declare it, the AI will choose — sometimes picking Next.js when you wanted Vite, choosing Tailwind v3 when you're on v4, or selecting an animation library you haven't installed.
 
 ```
 React 18 + Vite 5 + TypeScript + Tailwind CSS 3.4
 + Framer Motion 11 + lucide-react
 ```
 
-### 3. Hiệu ứng lặp = class/component riêng
+### 3. Repeated effects = dedicated class/component
 
-Nếu glass effect xuất hiện ở nav, card, modal → viết 1 lần thành `.liquid-glass`, dùng lại.  
-Đừng mô tả bằng lời 3 lần — AI sẽ implement 3 kiểu khác nhau.
+If a glass effect appears in the nav, card, and modal — write it once as `.liquid-glass` and reuse it.  
+Don't describe it in words three separate times — the AI will produce three different implementations.
 
-### 4. Animation luôn có đủ 4 thông số
+### 4. Every animation must have exactly 4 parameters
 
 ```
 from { opacity: 0; transform: translateY(24px); }
@@ -44,38 +44,41 @@ to   { opacity: 1; transform: translateY(0); }
 duration: 0.8s | delay: 0.15s | easing: ease-out
 ```
 
-Nếu viết "có fade-in animation" mà không có 4 thông số này → AI tự đặt giá trị → kết quả trông rẻ.
+If you write "fade-in animation" without these 4 parameters → the AI sets its own values → the result looks cheap.
 
-### 5. Layout theo lớp z-index + section
+### 5. Describe layout by z-index layers + section
 
-Mô tả từng section: kích thước, flex/grid, vị trí từng con phần tử, z-index khi có lớp chồng.  
-Không mô tả "tổng thể trông như này" rồi để AI tự sắp xếp.
+Describe each section: dimensions, flex/grid layout, position of each child element, z-index when layers overlap.  
+Don't describe "it should look like this overall" and let the AI arrange things freely.
 
-### 6. Logic tương tác = công thức/pseudo-code
+### 6. Interaction logic = formulas / pseudo-code
 
 ```js
-// Lerp smoothing cho cursor follow
+// Lerp smoothing for cursor follow
 current = current + (target - current) * 0.08
 
-// Video scrub theo scroll
+// Video scrub on scroll
 progress = clamp(0, 1, (scrollY - sectionTop) / sectionHeight)
 videoEl.currentTime = progress * videoDuration
+
+// Parallax
+element.style.transform = `translateY(${progress * -80}px)`
 ```
 
-Viết pseudo-code bằng lời → AI interpret sai ~50% trường hợp.  
-Viết công thức toán → AI implement đúng ~95%.
+Writing interaction logic in natural language → AI interprets it incorrectly ~50% of the time.  
+Writing it as a formula → AI implements it correctly ~95% of the time.
 
-### 7. Asset URL thật, không placeholder
+### 7. Real asset URLs — no placeholders
 
 ```
 ❌ "your hero image here"
 ✅ https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920
 ```
 
-Placeholder → AI sẽ tạo `<img src="placeholder.jpg">` → bạn phải fix sau.
+Placeholders → AI generates `<img src="placeholder.jpg">` → you have to fix it afterwards.
 
-## Kết luận
+## Conclusion
 
-Khi viết prompt, **mỗi mục không điền được số/giá trị cụ thể = ý tưởng chưa đủ rõ**.  
-Lúc đó: tự quyết định 1 giá trị hợp lý theo vibe đã nêu, đánh dấu là "giả định" để review sau.  
-Đừng để trống — để trống = cho AI đoán.
+When writing a prompt, **any section where you can't fill in a number or concrete value = the idea isn't clear enough yet**.  
+In that case: decide on a reasonable value that fits the intended vibe, mark it as an assumption for later review.  
+Never leave it blank — leaving it blank means letting the AI guess.

@@ -1,6 +1,6 @@
-# CSS Snippet Bank — Copy-Paste Vào Prompt
+# CSS Snippet Bank — Copy-Paste Into Your Prompt
 
-Đây là thư viện hiệu ứng cá nhân. Copy nguyên block vào mục 2.5 của prompt, không cần viết lại.
+This is a personal effects library. Copy any block directly into section 2.5 of your prompt — no rewriting needed.
 
 ---
 
@@ -37,7 +37,7 @@
 }
 ```
 
-**Dùng khi**: navbar, card, modal, tag — trên nền ảnh/video tối.
+**Use for**: navbar, cards, modals, tags — on dark image or video backgrounds.
 
 ---
 
@@ -52,7 +52,7 @@
 }
 
 .text-glow-accent {
-  /* Thay màu theo accent color của project */
+  /* Replace color with your project's accent color */
   text-shadow:
     0 0 20px rgba(200, 168, 130, 0.9),
     0 0 60px rgba(200, 168, 130, 0.4),
@@ -81,7 +81,7 @@
 
 ---
 
-## 🎬 Animation Keyframes Chuẩn
+## 🎬 Standard Animation Keyframes
 
 ```css
 /* --- Fade + Rise --- */
@@ -93,7 +93,7 @@
   animation: fade-rise 0.8s ease-out both;
 }
 
-/* --- Fade + Fall (từ trên xuống) --- */
+/* --- Fade + Fall (from above) --- */
 @keyframes fade-fall {
   from { opacity: 0; transform: translateY(-20px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -111,7 +111,7 @@
   animation: scale-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
-/* --- Blur In (filter blur) --- */
+/* --- Blur In --- */
 @keyframes blur-in {
   from { opacity: 0; filter: blur(12px); transform: scale(1.05); }
   to   { opacity: 1; filter: blur(0);    transform: scale(1); }
@@ -120,7 +120,7 @@
   animation: blur-in 1s ease-out both;
 }
 
-/* --- Slide In từ trái --- */
+/* --- Slide In from Left --- */
 @keyframes slide-left {
   from { opacity: 0; transform: translateX(-40px); }
   to   { opacity: 1; transform: translateX(0); }
@@ -179,7 +179,7 @@
 ## 🖱️ Cursor Follower (JavaScript)
 
 ```js
-// Paste vào useEffect hoặc script tag
+// Paste inside useEffect or a script tag
 const cursor = document.querySelector('.cursor-dot');
 const cursorOuter = document.querySelector('.cursor-ring');
 let mouseX = 0, mouseY = 0;
@@ -206,13 +206,13 @@ function animateCursor() {
 animateCursor();
 ```
 
-**CSS đi kèm**:
+**Companion CSS**:
 ```css
 .cursor-dot, .cursor-ring {
   position: fixed;
   pointer-events: none;
   z-index: 9999;
-  top: -4px; left: -4px; /* offset để center */
+  top: -4px; left: -4px; /* offset to center */
 }
 .cursor-dot {
   width: 8px; height: 8px;
@@ -230,10 +230,10 @@ animateCursor();
 
 ---
 
-## 📜 Scroll Progress Formula
+## 📜 Scroll Progress Formulas
 
 ```js
-// Dùng trong scroll event hoặc RAF
+// Use inside a scroll event or rAF loop
 function getScrollProgress(element) {
   const rect = element.getBoundingClientRect();
   const windowH = window.innerHeight;
@@ -283,7 +283,7 @@ function scrubVideo(videoEl, progress) {
 ```html
 <div class="overflow-hidden">
   <div class="marquee-track">
-    <!-- Duplicate nội dung 2 lần để seamless loop -->
+    <!-- Duplicate content twice for a seamless loop -->
     <span>Item 1 · Item 2 · Item 3 · </span>
     <span>Item 1 · Item 2 · Item 3 · </span>
   </div>

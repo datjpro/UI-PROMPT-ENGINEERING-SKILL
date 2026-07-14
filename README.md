@@ -1,91 +1,92 @@
 # 🎨 UI Prompt Engineering Skill
 
-> **Biến ý tưởng UI mơ hồ thành prompt "code ngay lần đầu" cho AI coding tools.**
+> **Turn vague UI ideas into "first-try correct" prompts for AI coding tools.**
 
 ---
 
-## Đây là gì?
+## What is this?
 
-Đây là một **AI Skill** — bộ hướng dẫn có cấu trúc để AI agents (Antigravity, Claude Code, Cursor, Gemini CLI...) tự động học cách viết prompt UI chuyên nghiệp.
+This is an **AI Skill** — a structured set of instructions that AI agents (Antigravity, Claude Code, Cursor, Gemini CLI...) use to automatically produce professional UI prompts.
 
-Skill này được rút ra từ kinh nghiệm thực tế: phân tích hàng chục prompt UI thành công (Velorah, Serene, Leon Fashion, Leon 3D Creator, Measured, Prisma...) để tìm ra **công thức chung** — tại sao một số prompt khiến AI code đúng ngay lần đầu trong khi những prompt khác phải sửa 5–10 lần.
-
----
-
-## Vấn đề nó giải quyết
-
-Khi bạn nói với AI coding tool:
-
-> *"Làm hero section đẹp, tối màu, mượt"*
-
-AI phải **tự quyết định** hàng chục thứ:
-- "Tối" là `#0a0a0a` hay `hsl(220,30%,8%)`?
-- Font nào? Weight bao nhiêu?
-- Animation "mượt" = 0.3s hay 0.8s? Easing gì?
-- Responsive như thế nào ở mobile?
-
-Mỗi chỗ AI đoán là một rủi ro lệch ý. Với 20 câu hỏi trong 1 prompt phức tạp → xác suất AI làm đúng 100% rất thấp.
-
-**Skill này giải quyết bằng cách**: cung cấp khung cấu trúc 11 mục giúp bạn (hoặc AI agent hỗ trợ) điền đủ mọi giá trị cụ thể trước khi gửi cho AI coding tool.
+The skill is distilled from real-world experience: analyzing dozens of successful UI prompts (Velorah, Serene, Leon Fashion, Leon 3D Creator, Measured, Prisma...) to extract the **common formula** — why some prompts make AI code correctly on the first attempt while others require 5–10 revision cycles.
 
 ---
 
-## Giúp được gì cho người dùng AI?
+## The problem it solves
 
-### 1. 🚀 Giảm số lần revise từ 5–10 xuống còn 1–2
+When you tell an AI coding tool:
 
-Thay vì gửi prompt → nhận output sai → sửa → gửi lại → sai nữa... bạn đầu tư thêm 10–15 phút vào prompt để AI code đúng ngay lần đầu. Tiết kiệm hàng giờ revise.
+> *"Make a hero section, dark theme, looks clean and smooth"*
 
-### 2. 🧠 AI agent tự động mở rộng ý tưởng của bạn
+The AI has to **make its own decisions** about dozens of things:
+- "Dark" means `#0a0a0a` or `hsl(220,30%,8%)`?
+- Which font? What weight?
+- "Smooth" animation = 0.3s or 0.8s? What easing?
+- How does it behave on mobile?
 
-Nếu bạn dùng Antigravity, Claude Code, hay Gemini CLI với skill này được cài — agent sẽ **tự động hỏi bạn các câu đúng chỗ** và giúp điền đầy đủ khung 11 mục, thay vì bạn phải tự biết cần ghi gì.
+Every guess the AI makes is a risk of drifting away from your vision. With 20 open questions in a complex prompt, the probability of AI getting it 100% right is very low.
 
-### 3. 📦 Snippet bank sẵn có — không cần viết lại từ đầu
-
-Các hiệu ứng phổ biến (liquid glass, text glow, noise texture, cursor follow, scroll parallax...) đã được code sẵn trong `resources/css-snippets.md`. Copy-paste thẳng vào prompt mới trong vài giây.
-
-### 4. ✅ Checklist ngăn bạn bỏ sót chi tiết quan trọng
-
-Trước khi gửi prompt, chạy checklist 10 điểm trong `references/checklist.md` — phát hiện ngay nếu thiếu font weight, thiếu easing animation, hay còn placeholder URL.
-
-### 5. 🔄 Tái sử dụng được giữa nhiều project
-
-Prompt framework này không gắn với một project cụ thể. Dùng được cho bất kỳ landing page, portfolio, hero section, app UI nào — chỉ cần thay đổi màu sắc, font, asset URL.
+**This skill fixes that by** providing an 11-section structural framework that helps you (or an AI agent assisting you) fill in every specific value before sending the prompt to the AI coding tool.
 
 ---
 
-## Cấu trúc Skill
+## How it helps AI users
+
+### 1. 🚀 Reduce revision rounds from 5–10 down to 1–2
+
+Instead of: send prompt → get wrong output → fix → resend → wrong again...  
+You invest an extra 10–15 minutes upfront in the prompt so the AI codes correctly the first time. Saves hours of back-and-forth.
+
+### 2. 🧠 AI agent automatically expands your idea
+
+If you use Antigravity, Claude Code, or Gemini CLI with this skill installed — the agent will **automatically ask you the right questions** and help fill in the 11-section framework, rather than you needing to know what to write.
+
+### 3. 📦 Ready-to-use snippet bank — no rewriting from scratch
+
+Common effects (liquid glass, text glow, noise texture, cursor follow, scroll parallax...) are pre-written in `resources/css-snippets.md`. Copy-paste directly into new prompts in seconds.
+
+### 4. ✅ Checklist prevents you from missing critical details
+
+Before sending a prompt, run the 10-point checklist in `references/checklist.md` — immediately surfaces missing font weights, missing animation easing, or leftover placeholder URLs.
+
+### 5. 🔄 Reusable across projects
+
+This prompt framework is not tied to any specific project. Use it for any landing page, portfolio, hero section, or app UI — just swap out the colors, fonts, and asset URLs.
+
+---
+
+## Skill folder structure
 
 ```
 UI-PROMPT-ENGINEERING-SKILL/
 │
-├── SKILL.md                        ← Entry point cho AI agent đọc trước
-│                                      (có YAML frontmatter, trigger conditions,
-│                                       quy trình thực thi)
+├── SKILL.md                        ← Agent entry point
+│                                      (YAML frontmatter, trigger conditions,
+│                                       execution workflow)
 │
 ├── references/
-│   ├── core-principles.md          ← 7 nguyên lý cốt lõi
-│   │                                  Giải thích TẠI SAO cần cụ thể, kèm bảng
-│   │                                  so sánh ví dụ mơ hồ vs đúng.
+│   ├── core-principles.md          ← 7 core principles
+│   │                                  Explains WHY specificity matters, with
+│   │                                  vague-vs-concrete comparison tables.
 │   │
-│   ├── prompt-framework.md         ← Khung 11 mục đầy đủ (2.0 → 2.11)
-│   │                                  Template điền vào cho từng loại UI:
+│   ├── prompt-framework.md         ← Full 11-section prompt template (2.0 → 2.11)
+│   │                                  Fill-in-the-blank template for any UI:
 │   │                                  tech stack, fonts, colors, assets,
 │   │                                  CSS effects, sections, animations,
 │   │                                  interaction logic, breakpoints, guardrails.
 │   │
-│   └── checklist.md                ← Checklist 10 điểm trước khi gửi prompt
-│                                      + dấu hiệu nhận biết prompt cần làm lại
-│                                      + thang tự đánh giá mức độ hoàn chỉnh
+│   └── checklist.md                ← 10-point pre-send checklist
+│                                      + red-flag indicators for incomplete prompts
+│                                      + self-assessment scoring rubric
 │
 ├── examples/
-│   └── sample-prompts.md           ← 2 prompt mẫu hoàn chỉnh thực tế:
-│                                      1. Dark hero section cho fashion brand
-│                                      2. Scroll-driven portfolio cho 3D studio
-│                                      + template rút gọn cho UI đơn giản
+│   └── sample-prompts.md           ← 2 complete real-world prompts:
+│                                      1. Dark hero section for a fashion brand
+│                                      2. Scroll-driven portfolio for a 3D studio
+│                                      + short-form template for simple UIs
 │
 └── resources/
-    └── css-snippets.md             ← Snippet bank copy-paste sẵn:
+    └── css-snippets.md             ← Copy-paste snippet bank:
                                        • Liquid Glass effect
                                        • Text Glow
                                        • Noise Texture Overlay
@@ -93,76 +94,76 @@ UI-PROMPT-ENGINEERING-SKILL/
                                          blur-in, slide, stagger delays)
                                        • Gradient Button
                                        • Cursor Follower (JS + CSS)
-                                       • Scroll Progress Formula (lerp, parallax,
+                                       • Scroll Progress Formulas (lerp, parallax,
                                          video scrub)
-                                       • Marquee/Infinite Scroll Text
+                                       • Marquee / Infinite Scroll Text
 ```
 
 ---
 
-## Cách cài vào AI Agent
+## How to install into an AI Agent
 
-### Antigravity (Antigravity CLI / Antigravity IDE)
+### Antigravity (CLI / IDE)
 
-1. Clone repo này về máy
-2. Trong Antigravity settings → Skills → Add skill path
-3. Trỏ tới thư mục chứa `SKILL.md`
-4. Agent sẽ tự nhận diện và kích hoạt khi bạn hỏi về UI/prompt
+1. Clone this repo locally
+2. In Antigravity settings → Skills → Add skill path
+3. Point it to the folder containing `SKILL.md`
+4. The agent will auto-detect and activate when you ask about UI or prompts
 
 ### Cursor / Windsurf / Cline
 
-Thêm nội dung `SKILL.md` vào `AGENTS.md` hoặc `.cursorrules` của project:
+Add the following to your project's `AGENTS.md` or `.cursorrules`:
 
 ```markdown
 ## UI Prompt Engineering
-When user wants to write UI prompts or build landing pages, follow the framework at:
-[đường dẫn tới skill]/references/prompt-framework.md
-Use snippets from: [đường dẫn tới skill]/resources/css-snippets.md
-Run checklist from: [đường dẫn tới skill]/references/checklist.md
+When the user wants to write UI prompts or build landing pages, follow the framework at:
+[path-to-skill]/references/prompt-framework.md
+Use snippets from: [path-to-skill]/resources/css-snippets.md
+Run checklist from: [path-to-skill]/references/checklist.md
 ```
 
 ### Claude Code / Gemini CLI
 
 ```bash
-# Thêm vào CLAUDE.md hoặc GEMINI.md ở root project
+# Add to CLAUDE.md or GEMINI.md at project root
 cat SKILL.md >> CLAUDE.md
 ```
 
 ---
 
-## Quy trình sử dụng (3 bước)
+## 3-Step Workflow
 
 ```
-Ý tưởng thô (1 câu)
+Raw idea (1 sentence)
        ↓
-[AI Agent + Skill] → Hỏi clarifying questions → Điền khung 11 mục
+[AI Agent + Skill] → Asks clarifying questions → Fills in the 11-section framework
        ↓
-Prompt hoàn chỉnh → Gửi cho AI coding tool → Code đúng ngay lần đầu
+Complete prompt → Send to AI coding tool → Correct code on first try
 ```
 
-**Bước 1**: Nói với agent ý tưởng UI của bạn (dù chỉ 1 câu)
+**Step 1**: Tell the agent your UI idea (even just one sentence)
 
-**Bước 2**: Agent dùng `references/prompt-framework.md` hỏi thêm các chi tiết còn thiếu, lấy snippet phù hợp từ `resources/css-snippets.md`
+**Step 2**: Agent uses `references/prompt-framework.md` to ask for missing details and pulls relevant snippets from `resources/css-snippets.md`
 
-**Bước 3**: Chạy `references/checklist.md`, gửi prompt cho Claude Code / Cursor / Codex
+**Step 3**: Run `references/checklist.md`, send the prompt to Claude Code / Cursor / Codex
 
 ---
 
-## Nguyên lý cốt lõi (tóm tắt)
+## Core Principle Summary
 
-> **AI code đúng khi không phải đoán bất kỳ con số hay quyết định nào.**
+> **AI codes correctly when it doesn't have to guess any number or make any decision.**
 
-| ❌ Prompt mơ hồ | ✅ Prompt với skill này |
-|----------------|----------------------|
-| "màu tối đẹp" | `background: hsl(220, 30%, 8%)` |
-| "animation mượt" | `0.8s cubic-bezier(0.16, 1, 0.3, 1)` |
-| "có hiệu ứng glass" | Nguyên block CSS 20 dòng copy-paste |
+| ❌ Vague prompt | ✅ With this skill |
+|----------------|-------------------|
+| "dark nice color" | `background: hsl(220, 30%, 8%)` |
+| "smooth animation" | `0.8s cubic-bezier(0.16, 1, 0.3, 1)` |
+| "glass effect" | Full 20-line CSS block, copy-pasted |
 | "responsive" | `mobile < 640px, tablet 640–1024px, desktop ≥ 1024px` |
 | "scroll animation" | `progress = clamp(0,1,(scrollY-top)/height)` |
 
 ---
 
-## Tác giả & Đóng góp
+## Contributing
 
-Skill được xây dựng từ kinh nghiệm thực chiến với các AI coding tools.  
-Nếu bạn có snippet CSS/JS hiệu quả muốn thêm vào snippet bank, mở Pull Request vào `resources/css-snippets.md`.
+This skill is built from hands-on experience with AI coding tools.  
+If you have effective CSS/JS snippets to add to the snippet bank, open a Pull Request to `resources/css-snippets.md`.

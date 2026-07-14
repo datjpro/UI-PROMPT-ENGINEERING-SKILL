@@ -1,20 +1,20 @@
-# Prompt Mẫu Thực Tế
+# Real-World Prompt Examples
 
-## Cách đọc file này
+## How to use this file
 
-Mỗi ví dụ gồm:
-1. **Ý tưởng thô ban đầu** (câu mô tả gốc)
-2. **Prompt hoàn chỉnh** sau khi áp dụng khung 11 mục
-3. **Điểm nổi bật** — phần nào khó viết nhất và tại sao viết vậy
+Each example includes:
+1. **Raw idea** (the original one-line description)
+2. **Completed prompt** after applying the 11-section framework
+3. **Key highlights** — the hardest parts to write and why they're written that way
 
 ---
 
-## Ví dụ 1 — Dark Hero Section cho Fashion Brand
+## Example 1 — Dark Hero Section for a Fashion Brand
 
-### Ý tưởng thô
-> "Làm hero section cho thương hiệu thời trang cao cấp, tối màu, có video nền, chữ lớn"
+### Raw idea
+> "Build a hero section for a high-end fashion brand, dark theme, video background, large type"
 
-### Prompt hoàn chỉnh
+### Completed prompt
 
 ```
 Build a single-page hero section for "LEON" — luxury dark fashion brand.
@@ -39,7 +39,7 @@ ASSETS:
   [LOGO_SVG]   = inline SVG — "LEON" wordmark, Cormorant Garamond 300, letter-spacing 0.4em
 
 REUSABLE EFFECTS — paste as-is:
-.liquid-glass { ... } /* see css-snippets.md */
+.liquid-glass { ... } /* see resources/css-snippets.md */
 
 HERO SECTION:
   Size: h-screen, min-h-[700px]
@@ -76,25 +76,25 @@ ANIMATION SPECS:
 BREAKPOINTS: Mobile < 640px | Tablet 640–1024px | Desktop ≥ 1024px
 
 KEY PRINCIPLES:
-- No decorative blobs, gradients không có trong spec
-- Video autoplay muted loop, no controls
-- prefers-reduced-motion: disable animation, video pause
-- pointer-events: none trên mọi overlay layer
+- No decorative blobs or gradients beyond what is listed above
+- Video: autoplay muted loop, no controls
+- prefers-reduced-motion: disable all animations and pause video
+- pointer-events: none on all overlay layers
 ```
 
-### Điểm nổi bật
-- **Font italic** cho headline phải khai báo `ital,wght@0,300;1,300` trong Google Fonts URL — không chỉ nói "italic"
-- **`clamp(56px,10vw,140px)`** cho phép font tự scale mượt mà không cần 4 breakpoint riêng biệt
-- **Video layer** cần `opacity: 0.6` — nếu không ghi AI hay để full opacity làm chữ khó đọc
+### Key highlights
+- **Italic font** for the headline requires `ital,wght@0,300;1,300` in the Google Fonts URL — just saying "italic" is not enough
+- **`clamp(56px,10vw,140px)`** lets the font scale smoothly without needing 4 separate breakpoint rules
+- **Video opacity: 0.6** — without this the AI commonly uses full opacity, making text hard to read
 
 ---
 
-## Ví dụ 2 — Scroll-Driven Portfolio (3D Creator)
+## Example 2 — Scroll-Driven Portfolio (3D Creator)
 
-### Ý tưởng thô
-> "Portfolio cho designer làm 3D, có hiệu ứng cuộn, tối, màu tím violet"
+### Raw idea
+> "Portfolio for a 3D designer, scroll effects, dark, violet color palette"
 
-### Prompt hoàn chỉnh
+### Completed prompt
 
 ```
 Build a scroll-driven single-page portfolio for "VORA" — 3D & motion design studio.
@@ -104,7 +104,7 @@ FONTS:
 - 'Space Grotesk', Google Fonts, weight 300/400/700
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&display=swap">
   --font-display: 'Space Grotesk', sans-serif;
-- 'JetBrains Mono', Google Fonts, weight 400 (dùng cho label/code text)
+- 'JetBrains Mono', Google Fonts, weight 400 (used for labels and code text)
   --font-mono: 'JetBrains Mono', monospace;
 
 COLORS:
@@ -149,11 +149,11 @@ SECTION 2 — Work Grid (min-h-screen, py-32 px-[5vw]):
 
   Grid: grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6
 
-  Each card (gsap scroll reveal, stagger 0.08s per card):
+  Each card (GSAP scroll reveal, stagger 0.08s per card):
     - Aspect ratio: aspect-[4/5]
     - Image: [WORK_1/2/3], object-fit cover, scale 1.05 by default
     - Hover: image scale → 1.0 (0.6s ease-out), overlay opacity 0 → 1
-    - Overlay: bg-primary/10 backdrop-blur-sm, show project title + year
+    - Overlay: bg-primary/10 backdrop-blur-sm, shows project title + year
     - Border: 1px solid rgba(155,109,255,0.15)
 
 SCROLL INTERACTION (GSAP ScrollTrigger):
@@ -165,7 +165,7 @@ SCROLL INTERACTION (GSAP ScrollTrigger):
   });
 
   // Work cards stagger reveal
-  gsap.fromTo('.work-card', 
+  gsap.fromTo('.work-card',
     { opacity: 0, y: 48 },
     {
       opacity: 1, y: 0, duration: 0.7, stagger: 0.08,
@@ -177,32 +177,32 @@ SCROLL INTERACTION (GSAP ScrollTrigger):
 BREAKPOINTS: Mobile < 640px | Tablet 640–1024px | Desktop ≥ 1024px
 
 KEY PRINCIPLES:
-- Video chạy autoplay muted loop, không controls
-- Không có decorative blobs hay radial gradient ngoài spec
-- Cards không có border-radius — góc vuông hoàn toàn
-- Mobile: work grid 1 cột, video ẩn (display none), hero text nhỏ hơn 30%
-- prefers-reduced-motion: tắt toàn bộ GSAP animation
+- Video: autoplay muted loop, no controls visible
+- No decorative blobs or radial gradients beyond what is specified
+- Cards have no border-radius — sharp corners throughout
+- Mobile: work grid becomes 1 column, video hidden (display none), hero text 30% smaller
+- prefers-reduced-motion: disable all GSAP animations
 ```
 
-### Điểm nổi bật
-- **Video mask-image** (`linear-gradient(to left, black 40%, transparent)`) — tạo fade edge mà không cần extra overlay element
-- **GSAP syntax thật** trong prompt: AI implement chính xác thay vì đoán API
-- **Mobile ẩn video** được khai báo rõ — tiết kiệm bandwidth, không bị layout vỡ
+### Key highlights
+- **Video mask-image** (`linear-gradient(to left, black 40%, transparent)`) — creates a fade edge without an extra overlay element
+- **Actual GSAP syntax** in the prompt: AI implements it precisely rather than guessing the API
+- **Mobile hides video** explicitly declared — saves bandwidth and prevents layout breakage
 
 ---
 
-## Template Rút Gọn (khi cần prompt nhanh)
+## Short-Form Template (for quick prompts)
 
 ```
-Build a [loại trang] for [tên] — [vibe 1 cụm từ].
+Build a [page type] for [name] — [one-phrase vibe].
 Stack: [tech].
 
-Font: [tên], [weights], [Google Fonts link]
+Font: [name], [weights], [Google Fonts link]
 Colors: bg=[hex], text=[hex], accent=[hex]
 Assets: [URL1], [URL2]
 
-[Tên Section]:
-  Size: [kích thước], Layout: [flex/grid]
+[Section Name]:
+  Size: [dimensions], Layout: [flex/grid]
   - [Element 1]: "[text]", class=[tailwind], animation=[from/to/duration/delay]
   - [Element 2]: ...
 
@@ -210,9 +210,9 @@ Animations:
   @keyframes [name] { from { [values] } to { [values] } }
 
 Constraints:
-  - [quy tắc 1]
-  - [quy tắc 2]
+  - [rule 1]
+  - [rule 2]
 ```
 
-> Dùng template rút gọn khi UI đơn giản (1–2 section, không có scroll interaction phức tạp).
-> Dùng khung đầy đủ 11 mục khi UI có ≥ 3 section hoặc scroll/interactive logic.
+> Use the short-form template for simple UIs (1–2 sections, no complex scroll interactions).  
+> Use the full 11-section framework for UIs with 3+ sections or scroll/interactive logic.

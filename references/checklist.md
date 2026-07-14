@@ -1,71 +1,71 @@
-# Checklist — Trước Khi Gửi Prompt Cho AI Coding Tool
+# Checklist — Before Sending a Prompt to an AI Coding Tool
 
-Chạy checklist này mỗi lần hoàn thành prompt. Thiếu mục nào → bổ sung trước khi gửi.
+Run this checklist every time you finish writing a prompt. Any unchecked item → fix it before sending.
 
 ---
 
-## ✅ Checklist Nhanh
+## ✅ Quick Checklist
 
-### Nền tảng
-- [ ] **Tech stack + version** đã khai báo đầu prompt (React version, Tailwind version, animation lib)
-- [ ] **Loại trang** đã xác định (single hero / landing / scroll-driven portfolio / ...)
+### Foundation
+- [ ] **Tech stack + versions** declared at the top of the prompt (React version, Tailwind version, animation lib)
+- [ ] **Page type** identified (single hero / landing / scroll-driven portfolio / ...)
 
 ### Visual Foundation
-- [ ] **Font**: tên font, weight cụ thể, vai trò (heading/body), link `<link>` import
-- [ ] **Color**: đủ bộ biến nền/chữ/border, viết theo HSL hoặc hex nhất quán — không trộn lẫn
-- [ ] **Asset**: toàn bộ URL thật (ảnh, video, SVG), đặt tên biến nếu dùng lại nhiều lần
+- [ ] **Font**: name, specific weights, role (heading/body), `<link>` import URL
+- [ ] **Color**: full set of background/text/border variables, written consistently in HSL or hex — never mixed
+- [ ] **Assets**: all real URLs (images, video, SVG), variable names assigned for anything reused in multiple places
 
 ### Effects & Components
-- [ ] **Hiệu ứng lặp lại** (glass/glow/noise/gradient) đã viết thành CSS code block — không mô tả bằng lời
-- [ ] **Reusable components** có đủ props, default values, hover/active behavior
+- [ ] **Repeated effects** (glass/glow/noise/gradient) written as CSS code blocks — not described in words
+- [ ] **Reusable components** have full props, default values, hover/active behavior defined
 
 ### Layout & Sections
-- [ ] **Mỗi section**: kích thước, layout (flex/grid), vị trí từng element con
-- [ ] **Z-index** đã khai báo khi có nhiều lớp chồng (video + overlay + text)
-- [ ] **Responsive**: mọi text/spacing có khai báo đủ breakpoint (không viết chung "responsive")
+- [ ] **Each section**: dimensions, layout (flex/grid), position of every child element
+- [ ] **Z-index** declared when multiple layers overlap (video + overlay + text)
+- [ ] **Responsive**: every text size and spacing value lists all breakpoints explicitly (no generic "responsive")
 
 ### Animation
-- [ ] **Mỗi animation có đủ 4 thông số**: `from → to + duration + delay + easing`
-- [ ] **Stagger** (nếu nhiều element): delay tăng dần theo thứ tự đã khai báo
-- [ ] **Easing**: dùng `cubic-bezier(...)` hoặc mảng cụ thể — không viết "smooth" hay "ease"
+- [ ] **Every animation has all 4 parameters**: `from → to + duration + delay + easing`
+- [ ] **Stagger** (if multiple elements): delays listed in increasing order
+- [ ] **Easing**: uses `cubic-bezier(...)` or a specific array — never "smooth" or "ease"
 
 ### Interaction
-- [ ] **Logic phức tạp** (scroll, cursor, parallax, magnetic): có công thức/pseudo-code thật
-- [ ] **Desktop vs mobile**: đã phân biệt hành vi (mouse event vs touch/auto-play)
-- [ ] **Performance**: có ghi rõ dùng `scroll` event hay `requestAnimationFrame`, có throttle không
+- [ ] **Complex logic** (scroll, cursor, parallax, magnetic): written as real formulas/pseudo-code
+- [ ] **Desktop vs mobile**: different behaviors explicitly stated (mouse event vs touch/auto-play)
+- [ ] **Performance**: clearly states whether using `scroll` event or `requestAnimationFrame`, and whether throttling is applied
 
 ### Guardrails
-- [ ] **Breakpoint chuẩn** khai báo 1 lần ở đầu, dùng nhất quán
-- [ ] **Key Design Principles** (mục 2.11): có danh sách "không được làm gì" để chặn AI tự thêm
+- [ ] **Breakpoints** declared once at the top, used consistently
+- [ ] **Key Design Principles** (section 2.11): a "do not do" list that prevents the AI from self-inventing details
 
 ---
 
-## 🔴 Dấu hiệu prompt cần làm lại
+## 🔴 Signs the prompt needs to be reworked
 
-- Có tính từ mơ hồ: "đẹp", "hiện đại", "mượt", "tinh tế", "dynamic", "cool"
-- Animation chỉ nói "có fade-in" mà không có `from/to/duration/easing`
-- Màu sắc mô tả bằng lời ("xanh navy") mà không có hex/HSL
-- Có placeholder: "your image here", "add logo here", "your text"
-- Logic scroll/parallax/cursor mô tả cảm tính, không có công thức
-- Không khai báo tech stack → AI tự chọn
-
----
-
-## 📊 Tự đánh giá mức độ hoàn chỉnh
-
-| Điểm | Ý nghĩa |
-|------|---------|
-| 10/10 mục | Prompt hoàn hảo — gửi ngay |
-| 7–9/10 | Tốt — AI sẽ code đúng ~85% |
-| 5–6/10 | Trung bình — cần vài lần revise |
-| < 5/10 | Prompt chưa đủ — làm lại trước |
+- Contains vague adjectives: "beautiful", "modern", "smooth", "elegant", "dynamic", "cool"
+- Animation only says "has fade-in" with no `from/to/duration/easing`
+- Colors described in words ("navy blue") without hex/HSL values
+- Contains placeholders: "your image here", "add logo here", "your text"
+- Scroll/parallax/cursor logic described in natural language without formulas
+- No tech stack declaration → AI picks freely
 
 ---
 
-## 💾 Lưu ý workflow
+## 📊 Self-Assessment Score
 
-Sau khi gửi prompt và nhận code:
-1. So sánh output với mục **2.11 Key Design Principles** — AI có thêm gì không mong muốn không?
-2. Nếu animation sai: kiểm tra lại mục 2.7 — đã có đủ 4 thông số chưa?
-3. Nếu layout sai: kiểm tra lại mục 2.6 — z-index và vị trí từng element đã rõ chưa?
-4. Lưu những đoạn CSS/component hoạt động tốt vào `resources/css-snippets.md` để dùng lại.
+| Score | Meaning |
+|-------|---------|
+| 10/10 items | Perfect prompt — send it now |
+| 7–9/10 | Good — AI will get it right ~85% |
+| 5–6/10 | Mediocre — expect a few revision rounds |
+| < 5/10 | Insufficient prompt — rework before sending |
+
+---
+
+## 💾 Post-send workflow notes
+
+After sending the prompt and receiving code:
+1. Compare output against **section 2.11 Key Design Principles** — did the AI add anything unsolicited?
+2. If animation is wrong: check section 2.7 — were all 4 parameters declared?
+3. If layout is wrong: check section 2.6 — were z-index and element positions explicit?
+4. Save any CSS/component snippets that worked well to `resources/css-snippets.md` for reuse.

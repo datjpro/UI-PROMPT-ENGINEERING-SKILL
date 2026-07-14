@@ -1,51 +1,51 @@
-# Khung Prompt Chuẩn — 11 Mục (2.0 → 2.11)
+# Standard Prompt Framework — 11 Sections (2.0 → 2.11)
 
-Copy khung này, điền theo thứ tự. Mục nào không áp dụng thì bỏ.  
-**Thứ tự ưu tiên điền**: tech stack → fonts → color → assets → từng section → animation → interaction.
+Copy this framework and fill it in order. Skip any section that doesn't apply.  
+**Recommended fill order**: tech stack → fonts → color → assets → sections → animations → interactions.
 
 ---
 
-## 2.0 Câu mở đầu (1 dòng, bắt buộc)
+## 2.0 Opening Statement (1 line, required)
 
 ```
-Build a [loại trang] for [tên brand/sản phẩm] — [mô tả vibe 1 cụm từ].
-Use [tech stack đầy đủ].
+Build a [page type] for [brand/product name] — [vibe in one phrase].
+Use [full tech stack].
 ```
 
-**Loại trang ví dụ**: `single-page hero`, `2-section landing`, `scroll-driven portfolio`,  
+**Page type examples**: `single-page hero`, `2-section landing`, `scroll-driven portfolio`,  
 `multi-section marketing page`, `full-screen app UI`
 
-**Vibe ví dụ**: `luxury beauty brand`, `3D creator portfolio`, `wearable health device`,  
+**Vibe examples**: `luxury beauty brand`, `3D creator portfolio`, `wearable health device`,  
 `dark techno SaaS`, `minimalist fashion editorial`
 
 ---
 
-## 2.1 Tech Stack (khai báo cứng)
+## 2.1 Tech Stack (hard-declared)
 
 ```
 React [version] + Vite [version] + TypeScript
 + Tailwind CSS [version]
 + [animation lib: Framer Motion [ver] / GSAP [ver] + ScrollTrigger / Motion]
-+ [thư viện phụ: lucide-react, shadcn/ui, @react-three/fiber, ...]
++ [additional libs: lucide-react, shadcn/ui, @react-three/fiber, ...]
 ```
 
-**Lưu ý**:
-- Nếu dùng GSAP: ghi rõ plugin (`ScrollTrigger`, `Flip`, ...) + version
-- Nếu dùng component library: ghi rõ có dùng shadcn/ui hay tự viết thuần Tailwind
-- Nếu không cần framework: `Vanilla HTML + CSS + JS (no build tool)`
+**Notes**:
+- If using GSAP: list the plugins explicitly (`ScrollTrigger`, `Flip`, ...) + version
+- If using a component library: state whether you're using shadcn/ui or writing pure Tailwind
+- If no framework needed: `Vanilla HTML + CSS + JS (no build tool)`
 
 ---
 
 ## 2.2 Fonts
 
-Với **mỗi** font, khai báo đủ 5 thông tin:
+For **each** font, declare all 5 fields:
 
 ```
-Font 1: [Tên] — [nguồn: Google Fonts / self-hosted]
-  Weights: [400, 600, 700] (hoặc ital@0;1)
-  Vai trò: [display/heading / body / accent / mono]
+Font 1: [Name] — [source: Google Fonts / self-hosted]
+  Weights: [400, 600, 700] (or ital@0;1)
+  Role: [display/heading / body / accent / mono]
   Import: <link href="https://fonts.googleapis.com/css2?family=..." rel="stylesheet">
-  CSS var: --font-display: '[Tên]', sans-serif;
+  CSS var: --font-display: '[Name]', sans-serif;
 
 Font 2: ...
 ```
@@ -54,7 +54,7 @@ Font 2: ...
 
 ## 2.3 Color System / Theme
 
-**Cách 1 — HSL CSS Variables** (khuyên dùng với shadcn/Tailwind):
+**Option 1 — HSL CSS Variables** (recommended with shadcn/Tailwind):
 
 ```css
 :root {
@@ -68,26 +68,26 @@ Font 2: ...
 }
 ```
 
-**Cách 2 — Hex trong Tailwind config**:
+**Option 2 — Hex values in Tailwind config**:
 
 ```js
 colors: {
-  primary:   '#DEDBC8',  // warm cream — dùng cho text chính
-  surface:   '#0F0F0F',  // deep black — nền tổng thể
-  card:      '#1A1A1A',  // card bg
-  border:    '#2A2A2A',  // divider
-  accent:    '#C8A882',  // warm gold — CTA, highlight
+  primary:   '#DEDBC8',  // warm cream — used for main text
+  surface:   '#0F0F0F',  // deep black — overall background
+  card:      '#1A1A1A',  // card background
+  border:    '#2A2A2A',  // divider lines
+  accent:    '#C8A882',  // warm gold — CTAs and highlights
 }
 ```
 
-**Luôn nêu rõ**: nền tổng thể màu gì, text chính màu gì, có mấy tầng nền phụ.
+**Always state**: overall background color, main text color, how many secondary background layers (cards/sections).
 
 ---
 
 ## 2.4 Asset URLs
 
 ```
-[HERO_VIDEO]    = https://...mp4
+[HERO_VIDEO]   = https://...mp4
 [BG_IMAGE_1]   = https://images.unsplash.com/photo-xxx?w=1920&q=80
 [BG_IMAGE_2]   = https://...
 [LOGO_SVG]     = https://...
@@ -95,17 +95,17 @@ colors: {
 [GALLERY_2]    = https://...
 ```
 
-- Đặt tên biến (`BG_IMAGE_1`) rồi tham chiếu tên đó trong các section sau
-- Không dán URL lặp lại nhiều lần
-- Không dùng placeholder — phải là URL thật hoặc Unsplash có kích thước cụ thể
+- Assign variable names (`BG_IMAGE_1`) and reference them in later sections
+- Never paste the same URL multiple times
+- No placeholders — must be real URLs or Unsplash links with explicit dimensions
 
 ---
 
-## 2.5 Reusable CSS/Component Effects
+## 2.5 Reusable CSS / Component Effects
 
-Với hiệu ứng dùng nhiều lần: viết **nguyên khối code**, không mô tả bằng lời.
+For effects used in multiple places: write the **actual code block**, not a description.
 
-**Ví dụ — Liquid Glass** (xem thêm trong `resources/css-snippets.md`):
+**Example — Liquid Glass** (see more in `resources/css-snippets.md`):
 
 ```css
 .liquid-glass {
@@ -134,21 +134,21 @@ Với hiệu ứng dùng nhiều lần: viết **nguyên khối code**, không m
 }
 ```
 
-→ Lưu snippet hay dùng vào `resources/css-snippets.md` để copy-paste cho prompt sau.
+→ Save your frequently used snippets in `resources/css-snippets.md` for future prompts — no rewriting.
 
 ---
 
 ## 2.6 Section-by-Section Breakdown
 
-Với **mỗi section**, điền theo template:
+For **each section**, fill in this template:
 
 ```
-### [Tên Section] (ví dụ: Hero Section)
+### [Section Name] (e.g. Hero Section)
 
-Kích thước: h-screen | min-h-[900px] | padding: 0 5vw
+Size: h-screen | min-h-[900px] | padding: 0 5vw
 Layout: flex flex-col items-center justify-center | grid grid-cols-2 gap-8
 Z-index layers:
-  z-0: [BG_VIDEO] — absolute inset-0, object-fit: cover
+  z-0: [BG_VIDEO] — position absolute inset-0, object-fit: cover
   z-10: overlay — bg-black/40
   z-20: content wrapper
 
@@ -159,7 +159,7 @@ Elements:
     Position: static, mb-6
     Animation: fade-rise, delay 0s
 
-  [Headline]  
+  [Headline]
     Text: "Worn by Few,\nRemembered by All"
     Class: text-[clamp(48px,8vw,120px)] font-bold leading-[0.9] tracking-[-0.02em] text-white
     Position: static
@@ -172,16 +172,16 @@ Elements:
     Animation: fade-rise, delay 0.3s
 ```
 
-**Quy tắc**: mọi responsive text phải khai báo đủ breakpoint, không viết chung chung "responsive text".
+**Rule**: every responsive value must list all breakpoints explicitly. Never write "responsive text" without specifying sizes per breakpoint.
 
 ---
 
 ## 2.7 Animation Specs
 
-Với mỗi animation, ghi đủ **4 thông số**: giá trị bắt đầu, kết thúc, duration, delay/easing.
+For each animation, declare all **4 parameters**: start value, end value, duration, delay/easing.
 
 ```css
-/* Fade + rise lên */
+/* Fade + rise */
 @keyframes fade-rise {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -196,7 +196,7 @@ Với mỗi animation, ghi đủ **4 thông số**: giá trị bắt đầu, k�
 .animate-scale-in { animation: scale-in 0.6s cubic-bezier(0.34,1.56,0.64,1) both; }
 ```
 
-**Stagger** (nhiều phần tử nối tiếp):
+**Stagger** (sequential elements):
 ```
 logo:    delay 0s
 nav:     delay 0.15s
@@ -204,14 +204,14 @@ caption: delay 0.3s
 CTA:     delay 0.45s
 ```
 
-**Easing custom**: dùng `cubic-bezier(a,b,c,d)` hoặc mảng Framer Motion `[0.25,0.1,0.25,1]`.  
-Không viết "smooth ease" — không có nghĩa với AI.
+**Custom easing**: use `cubic-bezier(a,b,c,d)` or a Framer Motion array `[0.25,0.1,0.25,1]`.  
+Never write "smooth ease" — it has no meaning to the AI.
 
 ---
 
 ## 2.8 Interactive / Scroll-driven Logic
 
-Đây là phần AI hay làm sai nhất — **bắt buộc dùng công thức/pseudo-code**.
+This is the section most often skipped — and it determines output quality. For every dynamic interaction (cursor tracking, parallax, video scrub on scroll, magnetic hover, card scale on scroll), **write real formulas / pseudo-code**:
 
 ```js
 // Scroll progress
@@ -235,16 +235,16 @@ dy = mouseY - btnCenterY
 btn.style.transform = `translate(${dx * 0.3}px, ${dy * 0.3}px)`
 ```
 
-**Ghi rõ**:
-- Dùng `scroll` event hay `requestAnimationFrame`?
-- Có cần throttle/debounce? (vd "throttled 80ms")
-- Desktop (mouse) vs mobile/touch: hành vi khác nhau không?
+**Always state**:
+- Using `scroll` event or `requestAnimationFrame`?
+- Throttle/debounce needed? (e.g. "throttled at 80ms")
+- Desktop (mouse) vs mobile/touch: are behaviors different?
 
 ---
 
 ## 2.9 Reusable Components
 
-Với mỗi component dùng nhiều lần (`<FadeIn>`, `<MagnetButton>`, `<AnimatedText>`...):
+For each shared component (`<FadeIn>`, `<MagnetButton>`, `<AnimatedText>`...):
 
 ```
 Component: <FadeIn>
@@ -252,16 +252,16 @@ Props:
   - delay: number (default 0)
   - duration: number (default 0.8)
   - direction: 'up' | 'down' | 'left' | 'right' (default 'up')
-  - distance: number (default 24, đơn vị px)
-Behavior: wrap children, animate vào khi vào viewport (IntersectionObserver)
-Style: overflow: hidden (nếu clip), position: relative
+  - distance: number (default 24, in px)
+Behavior: wraps children, animates in when entering viewport (IntersectionObserver)
+Style: overflow: hidden (if clipping), position: relative
 ```
 
 ---
 
 ## 2.10 Responsive Breakpoints
 
-Khai báo 1 lần, dùng nhất quán toàn bộ prompt:
+Declare once, use consistently throughout the entire prompt:
 
 ```
 Mobile:  < 640px   (sm: breakpoint)
@@ -274,14 +274,14 @@ Large:   ≥ 1280px  (xl: breakpoint)
 
 ## 2.11 Key Design & Constraint Principles
 
-Danh sách quy tắc ngắn — chặn AI tự thêm chi tiết không mong muốn:
+A short list of rules — prevents the AI from adding unsolicited details:
 
 ```
-- No decorative blobs, radial gradients, hay overlay ngoài những gì đã liệt kê
-- Toàn bộ text overlay dùng mix-blend-mode: exclusion để luôn đọc được
-- pointer-events: none cho mọi UI overlay không cần click
-- Không thêm border-radius ngoài những gì đã ghi
-- Tuân thủ prefers-reduced-motion (disable animation nếu user bật)
-- Không tự thêm section, element, hay màu sắc không có trong spec
-- Mọi hover state phải có transition duration rõ ràng
+- No decorative blobs, radial gradients, or overlays beyond what is specified
+- All text overlaid on imagery uses mix-blend-mode: exclusion for guaranteed legibility
+- pointer-events: none on all UI overlay layers that don't require clicks
+- No border-radius beyond what is explicitly specified
+- Respect prefers-reduced-motion (disable all animations if user has it enabled)
+- Do not add sections, elements, or colors not present in the spec
+- Every hover state must have an explicit transition duration
 ```
